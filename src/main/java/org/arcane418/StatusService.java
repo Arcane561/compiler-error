@@ -41,17 +41,6 @@ public class StatusService {
 
     private void statusScan(AtomicBoolean isStop, CompletableFuture<VoidType> futureStop) {
         while (true) {
-            if (isStop.get()) {
-                futureStop.complete(VoidType.INSTANCE);
-                return;
-            }
-            try {
-                Thread.sleep(Duration.ofMillis(500));
-            } catch (InterruptedException e) {
-                isStop.set(true);
-                futureStop.complete(VoidType.INSTANCE);
-            }
-
             if (statusService.getStatus() instanceof Status.InternalError(String error)) {
                 taskQueue.add(new Task(new SidecarStatus.InternalError.PlcRuntimeError(error), "BUS"));
                 continue;
