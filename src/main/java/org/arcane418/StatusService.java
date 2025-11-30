@@ -57,7 +57,7 @@ public class StatusService {
                 continue;
             }
 
-            switch (statusService.getStatus()) {
+            switch (statusService2.getStatus()) {
                 case Status.InternalError internalError -> {
                     taskQueue.add(new Task(new SidecarStatus.InternalError.PlcRuntimeError(internalError.error()), "test"));
                     continue;
